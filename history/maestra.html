@@ -1,0 +1,520 @@
+<!DOCTYPE html PUBLIC "-//SoftQuad Software//DTD HoTMetaL PRO 6.0::19990601::extensions to HTML 4.0//EN" "hmpro6.dtd">
+<html>
+  <head>
+    <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
+    <meta name="Keywords" content="unit test tools, code instrumentation, code coverage, branch coverage,
+preprocessor, test harness, safety-critical, safety-related, product certification,
+embedded systems, testing,embedded development tools, ISO/IEC 61508">
+    <meta name="Description" content="A free C/C++ unit test environment based on a unique code instrumentation technique.">
+    <script language="JavaScript" id="SQPreload">
+<!--
+function preloadImages() {
+    var theImages = new Array;
+    for(i=0; i<preloadImages.arguments.length; i++) {
+      theImages[i] = new Image();
+      theImages[i].src = preloadImages.arguments[i];
+    }
+}
+// -->
+  </script>
+    <title>MacroExpressions Unit Testing: Maestra</title>
+    <script id="HoverImage1_preload" language="JavaScript"><!--
+preloadImages("images/buttons/mouseover/unimal-hover.gif") // 
+--></script>
+    <link rel="SQDynButton" href="images/buttons/mouseover/unimal-hover.gif">
+    <script id="HoverImage_preload" language="JavaScript"><!--
+preloadImages("images/buttons/mouseover/home-hover.gif") // 
+--></script>
+    <link rel="SQDynButton" href="images/buttons/mouseover/home-hover.gif">
+    <script id="HoverImage3_preload" language="JavaScript"><!--
+preloadImages("images/buttons/mouseover/products-hover.gif") // 
+--></script>
+    <link rel="SQDynButton" href="images/buttons/mouseover/products-hover.gif">
+    <script id="HoverImage4_preload" language="JavaScript"><!--
+preloadImages("images/buttons/mouseover/services-hover.gif") // 
+--></script>
+    <link rel="SQDynButton" href="images/buttons/mouseover/services-hover.gif">
+    <script id="HoverImage5_preload" language="JavaScript"><!--
+preloadImages("images/buttons/mouseover/download-hover.gif") // 
+--></script>
+    <link rel="SQDynButton" href="images/buttons/mouseover/download-hover.gif">
+    <script id="HoverImage6_preload" language="JavaScript"><!--
+preloadImages("images/buttons/mouseover/contact-hover.gif") // 
+--></script>
+    <link rel="SQDynButton" href="images/buttons/mouseover/contact-hover.gif">
+    <script id="HoverImage2_preload" language="JavaScript"><!--
+preloadImages("images/buttons/mouseover/download-hover.gif") // 
+--></script>
+    <link rel="SQDynButton" href="images/buttons/mouseover/download-hover.gif">
+  </head>
+  <body bgcolor="#ffffff">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+      <tbody>
+        <tr valign="bottom">
+          <td align="left" valign="bottom">
+            <table style="height: 87px;" border="0" width="100%">
+              <tbody>
+                <tr>
+                  <td style="height: 83px;" width="60"><img src="images/mexlogo.gif"
+
+                      alt="Logo" height="64" align="left" border="0" width="70"></td>
+                  <td style="height: 83px;" align="center" valign="bottom" width="100%"><br>
+                    <h1 align="center"><font color="#0000ff"><a name="top"></a>MacroExpressions
+                        Unit Testing: Maestra </font></h1>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr align="center">
+          <td align="center" width="100%">
+            <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+              <tbody>
+                <tr bgcolor="#000099" valign="middle">
+                  <td height="22" align="center" bgcolor="#0033ff" valign="middle"
+
+                    width="20%"><a href="index.html" onmouseover="if (HoverImage.src) {HoverImage.src='images/buttons/mouseover/home-hover.gif'}"
+
+                      onmouseout="if (HoverImage.src) {HoverImage.src='images/buttons/default/home-default.gif'}"><img
+
+                        src="images/buttons/default/home-default.gif" id="HoverImage"
+
+                        name="HoverImage" alt="Home" height="20" border="0" width="120"></a></td>
+                  <td height="22" align="center" bgcolor="#0033ff" valign="middle"
+
+                    width="20%"><a href="products.html" onmouseover="if (HoverImage3.src) {HoverImage3.src='images/buttons/mouseover/products-hover.gif'}"
+
+                      onmouseout="if (HoverImage3.src) {HoverImage3.src='images/buttons/default/products-default.gif'}"><img
+
+                        src="images/buttons/default/products-default.gif" id="HoverImage3"
+
+                        name="HoverImage3" alt="Products" height="20" border="0"
+
+                        width="120"></a></td>
+                  <td height="22" align="center" bgcolor="#0033ff" valign="middle"
+
+                    width="20%"><a href="services.html" onmouseover="if (HoverImage4.src) {HoverImage4.src='images/buttons/mouseover/services-hover.gif'}"
+
+                      onmouseout="if (HoverImage4.src) {HoverImage4.src='images/buttons/default/services-default.gif'}"><img
+
+                        src="images/buttons/default/services-default.gif" id="HoverImage4"
+
+                        name="HoverImage4" alt="Services" height="20" border="0"
+
+                        width="120"></a></td>
+                  <td height="22" align="center" bgcolor="#0033ff" valign="middle"
+
+                    width="20%"><a href="download.html" onmouseover="if (HoverImage5.src) {HoverImage5.src='images/buttons/mouseover/download-hover.gif'}"
+
+                      onmouseout="if (HoverImage5.src) {HoverImage5.src='images/buttons/default/download-default.gif'}"><img
+
+                        src="images/buttons/default/download-default.gif" id="HoverImage5"
+
+                        name="HoverImage5" alt="Download" height="20" border="0"
+
+                        width="120"></a></td>
+                  <td height="22" align="center" bgcolor="#0033ff" valign="middle"
+
+                    width="20%"><a href="contact.html" onmouseover="if (HoverImage6.src) {HoverImage6.src='images/buttons/mouseover/contact-hover.gif'}"
+
+                      onmouseout="if (HoverImage6.src) {HoverImage6.src='images/buttons/default/contact-default.gif'}"><img
+
+                        src="images/buttons/default/contact-default.gif" id="HoverImage6"
+
+                        name="HoverImage6" alt="Contact us" height="20" border="0"
+
+                        width="120"></a></td>
+                </tr>
+                <tr>
+                  <td height="28" align="center" width="20%"><font face="Arial"
+
+                      size="-4">General introduction to MacroExpressions</font></td>
+                  <td height="28" align="center" width="20%"><font face="Arial"
+
+                      size="-4"><img src="images/arrow81.gif" alt="^" height="32"
+
+                        border="0" width="32"><br>
+                      <font face="Arial" size="-4"><b>&lt;You are here&gt;</b> </font></font></td>
+                  <td height="28" align="center" width="20%"><font face="Arial"
+
+                      size="-4">Consulting, products customization, custom
+                      development </font></td>
+                  <td height="28" align="center" width="20%"><font face="Arial"
+
+                      size="-4">C-Slang, Unimal and Snob are available for
+                      evaluation</font></td>
+                  <td height="28" align="center" width="20%"><font face="Arial"
+
+                      size="-4">Email, telephone and fax numbers</font></td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td height="2" align="center"><img style="border: 0px solid ; width: 100%; height: 3px;"
+
+              alt="" src="images/bar150.gif" height="5" width="500"></td>
+        </tr>
+        <tr valign="top">
+          <td>
+            <table border="0" width="100%">
+              <tbody>
+                <tr>
+                  <td valign="top" width="92">
+                    <table border="0" cellpadding="0" cellspacing="0" width="120">
+                      <tbody>
+                        <tr>
+                          <td height="7" align="center"> <br>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td align="center"> <b> <font color="#330099" face="Arial Narrow">Click
+                                on a button below to go to a related page </font></b></td>
+                        </tr>
+                        <tr>
+                          <td height="10" align="center">&nbsp;</td>
+                        </tr>
+                        <tr>
+                          <td height="16"><a href="unimal.html" onmouseover="if (HoverImage0.src) {HoverImage0.src='images/buttons/mouseover/unimal-hover.gif'}"
+
+                              onmouseout="if (HoverImage0.src) {HoverImage0.src='images/buttons/default/unimal-default.gif'}"><img
+
+                                src="images/buttons/default/unimal-default.gif"
+
+                                id="HoverImage0" name="HoverImage0" height="20"
+
+                                border="0" width="120"></a></td>
+                        </tr>
+                        <tr>
+                          <td align="left"><a href="c-slang.html" onmouseover="if (HoverImage1.src) {HoverImage1.src='images/buttons/mouseover/c-slang-hover.gif'}"
+
+                              onmouseout="if (HoverImage1.src) {HoverImage1.src='images/buttons/default/c-slang-default.gif'}"><img
+
+                                src="images/buttons/default/c-slang-default.gif"
+
+                                id="HoverImage1" name="HoverImage1" height="20"
+
+                                border="0" width="120"></a></td>
+                        </tr>
+                        <tr>
+                          <td align="LEFT"><a href="snob.html" onmouseover="if (HoverImage7.src) {HoverImage7.src='images/buttons/mouseover/snob-hover.gif'}"
+
+                              onmouseout="if (HoverImage7.src) {HoverImage7.src='images/buttons/default/snob-default.gif'}"><img
+
+                                src="images/buttons/default/snob-default.gif" id="HoverImage7"
+
+                                name="HoverImage7" height="20" border="0" width="120"></a></td>
+                        </tr>
+                        <tr>
+                          <td align="left"><a href="maestra.html" onmouseover="if (HoverImage8.src) {HoverImage8.src='images/buttons/mouseover/maestra-hover.png'}"
+
+                              onmouseout="if (HoverImage8.src) {HoverImage8.src='images/buttons/default/maestra-default.png'}"><img
+
+                                src="images/buttons/default/maestra-default.png"
+
+                                id="HoverImage8" name="HoverImage8" height="20"
+
+                                border="0" width="120"></a></td>
+                        </tr>
+                        <tr>
+                          <td height="16" width="92"><a href="download.html#maestra"
+
+                              onmouseover="if (HoverImage2.src) {HoverImage2.src='images/buttons/mouseover/download-hover.gif'}"
+
+                              onmouseout="if (HoverImage2.src) {HoverImage2.src='images/buttons/default/download-default.gif'}"><img
+
+                                src="images/buttons/default/download-default.gif"
+
+                                id="HoverImage2" name="HoverImage2" height="20"
+
+                                border="0" width="120"></a></td>
+                        </tr>
+                        <tr>
+                          <td height="39" width="92"><br>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td height="23" align="center" bgcolor="#ffffcc"><font
+
+                              face="Arial" size="-1"><b><a name="TOC"></a>Table
+                                of contents</b></font><br>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td height="17" bgcolor="#ffffcc"><font size="-1"><b>
+                                <a href="#whatis">What is Maestra?</a></b></font></td>
+                        </tr>
+                        <tr>
+                          <td height="13" bgcolor="#ffffcc"><font size="-1"><b>
+                                <a href="#why">Why yet another method?</a></b></font></td>
+                        </tr>
+                        <tr>
+                          <td bgcolor="#ffffcc"><font size="-1"><b> <a href="#how">Maestra
+                                  approach</a> </b></font></td>
+                        </tr>
+                        <tr>
+                          <td bgcolor="#ffffcc"><font size="-1"><b> <a href="#get">Getting
+                                  Maestra</a></b></font></td>
+                        </tr>
+                        <tr>
+                          <td height="43"> <br>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td align="center">
+                            <script type="text/javascript"><!--
+google_ad_client = "ca-pub-8911697789736580";
+/* Embedded software tools site */
+google_ad_slot = "9191603114";
+google_ad_width = 120;
+google_ad_height = 600;
+//-->
+</script>
+                            <script type="text/javascript" src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script><br>                          </td>
+                        </tr>
+                        <tr>
+                          <td height="20" width="92">&nbsp;</td>
+                        </tr>
+                        <tr>
+                          <td height="8" align="center" bgcolor="#99ffff"><font
+
+                              face="Arial Narrow" size="-1"><b>Credits and
+                                acknowledgments</b></font></td>
+                        </tr>
+                        <tr>
+                          <td height="63" align="center">
+                            <!-- ADDFREESTATS.COM CODE V3 -->
+                            <!-- CODE FOR YOUR PAGE: C-SLang     -->
+                            <!-- URL : http://www.macroexpressions.com/c-slang.html  -->
+                            <!-- PAGE NUMBER :6  -->
+                            <script type="text/javascript">
+<!--
+var AFS_Account="00309009";
+var AFS_Tracker="002";
+var AFS_Server="www3";
+// -->
+                  </script>
+                            <script type="text/javascript" src="http://www3.addfreestats.com/cgi-bin/afstrack.cgi">
+                  </script> <noscript> 
+										<p><a href="http://top.addfreestats.com/cgi-bin/main.cgi?usr=00309009P002"
+
+target="_blank">
+										  <img src="http://www3.addfreestats.com/cgi-bin/connect.cgi?usr=00309009P002"
+
+title="AddFreeStats.com Free Web Stats!" border="0"></a> </p> </noscript>
+                            <!--  http://www.addfreestats.com -->
+                            <!-- END ADDFREESTATS.COM NORMAL CODE V3  --> </td>
+                        </tr>
+                        <tr>
+                          <td height="7" align="center" width="92"><a href="http://www.bellsnwhistles.com">bellsnwhistles.com</a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td height="160" align="center" width="92">&nbsp;</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                  <td valign="top" width="13">&nbsp; &nbsp;</td>
+                  <td align="left" valign="top"> <br>
+                    <h3 align="center"><font color="#000080" face="Arial"><img src="images/webster.gif"
+
+                          height="32" hspace="3" align="left" border="0" width="32"><a
+
+                          name="whatis"></a> What is MAcroExpressions Test
+                        Application (Maestra)? <font size="-2">(<a href="#TOC"><img
+
+                              src="images/arrow171.gif" height="8" border="0" width="16">
+                            Contents</a>)</font></font></h3>
+                    <h5 align="center"><font face="Arial">(Initial intro is <a
+
+                          href="index.html#maestra">here</a>. For a brief
+                        executive summary click <a href="products.html#maestra">here</a>).<br>
+                        Complete <a>motivation and description</a> is available
+                        <a href="dl/C%20code%20unit%20testing%20on%20a%20shoestring.pdf%20">as
+                          PDF</a>. </font></h5>
+                    <p><font face="Verdana"> <font color="#00CC00">[Upd<font color="#00CC00"></font>ated!]</font>
+                        This is a new updated version. Same rationale, better
+                        implementation.</font><font face="Verdana" size="-1"></font></p>
+                    <p><font face="Verdana" size="-1">Maestra is a reference
+                        implementation of a C/C++ unit test environment
+                        described in the article <a href="dl/C%20code%20unit%20testing%20on%20a%20shoestring.pdf%20"
+
+                          target="macroexpressions_maestra">"C code unit testing
+                          on a shoestring"</a> by Ark Khasin (and also discussed
+                        below). </font></p>
+                    <p><font face="Verdana" size="-1"> It is free for use and
+                        modification; however it comes without any warranty
+                        whatsoever. </font></p>
+                    <p><font face="Verdana" size="-1">The name stands for <b>MA</b>cro<b>E</b>xpressions
+                        <b>T</b>est <b>R</b>un <b>A</b>pplication; it is also
+                        an Italian term for a (female) elementary school
+                        teacher. That seems quite appropriate for a testing
+                        environment. </font></p>
+                    <h3 align="center"><font color="#0000CC" face="Arial"><a name="why"></a><a
+
+                          name="benefits"></a><img src="images/bulb.gif" height="30"
+
+                          hspace="3" align="LEFT" border="0" width="21"><a name="benefits"></a>
+                        Why yet another unit test environment? <font size="-2">(<a
+
+                            href="#TOC"><img src="images/arrow171.gif" height="8"
+
+                              border="0" width="16"> Contents</a>)</font></font></h3>
+                    <p><font face="Verdana" size="-1">If your C (or C++)
+                        software project is safety-critical (or safety-related)
+                        and you plan to certify it according to a safety
+                        standard, you need to meet certain requirements.
+                        Invariably, one of them is <b>to produce unit tests
+                          documentation proving code/branch coverage of your
+                          tests</b>.</font></p>
+                    <p><font face="Verdana" size="-1"> In embedded software, it
+                        may become a requirement to run the unit tests on the
+                        real target (or on a close emulator or simulator). That
+                        means that <b>the footprint of the test must be
+                          reasonably small</b>. That also means <b>using the
+                          same compiler and with the same switches as in
+                          production code</b>; there may also be other reasons
+                        for it.</font></p>
+                    <p><font face="Verdana" size="-1">These are the areas where
+                        the free and widely accepted test environments, <a href="http://cunit.sourceforge.net/">CUnit</a>
+                        and <a href="http://cppunit.sourceforge.net/cppunit-wiki">CppUnit</a>,
+                        fall short. They provide no proof of test coverage and
+                        include test and test result management in the runtime
+                        environment thus increasing the footprint dramatically.
+                        They may also require compiler adaptation (port).</font></p>
+                    <p><font face="Verdana" size="-1">There are commercial tools
+                        that got it right:</font></p>
+                    <ul>
+                      <li><font face="Verdana" size="-1">They use test harness
+                          configured at compile time, so a unit test build is
+                          reasonably lean. </font></li>
+                      <li><font face="Verdana" size="-1">They produce plain-text
+                          output which is to be analyzed by a separate tool
+                          (definitely running on a host machine) to extract
+                          pass/fail and code coverage information.</font></li>
+                      <li><font face="Verdana" size="-1">Test set management is
+                          done by a host-based tool</font></li>
+                      <li><font face="Verdana" size="-1">Code/branch coverage is
+                          achieved by automatically <i>instrumenting</i> the
+                          code in the unit under test, i.e., replacing the code
+                          with another, functionally equivalent but talkative
+                          (announcing its execution trace).</font></li>
+                    </ul>
+                    <p><font face="Verdana" size="-1">So, what's wrong with
+                        using the commercial tools?</font></p>
+                    <p><font face="Verdana" size="-1">First, they are very
+                        expensive. Thus, they make entry threshold into
+                        safety-related product development rather high.</font></p>
+                    <p><font face="Verdana" size="-1">Second, they are complex
+                        software systems with complex configurations. That means
+                        a steep learning curve.</font></p>
+                    <p><font face="Verdana" size="-1">Third, they require
+                        adaptation to your compiler. This may not be readily
+                        available. If it is, it may have defects.</font></p>
+                    <p><font face="Verdana" size="-1">Fourth, code
+                        instrumentation depends on parsing the code. And if the
+                        code uses clever constructs, there are realistic chances
+                        that it won't be parsed correctly.</font></p>
+                    <p><font face="Verdana" size="-1">That said, there are (and
+                        will be) people who got over those issues or learned to
+                        live with them. However, there is a different approach
+                        possible.</font></p>
+                    <h3 align="center"><font color="#000080" face="Arial"><a name="how"></a><img
+
+                          src="images/prompt0b.gif" height="32" align="left" border="0"
+
+                          width="32"> Maestra approach <font size="-2">(<a href="#TOC"><img
+
+                              src="images/arrow171.gif" height="8" border="0" width="16">
+                            Contents</a>)</font></font></h3>
+                    <p><font face="Verdana" size="-1">Acknowledging that correct
+                        code parsing is a difficult task, let's observe that you
+                        already have a parser that can successfully parse you
+                        code whatever language extensions your compiler
+                        provides: it's your compiler itself. If only it could be
+                        used for code instrumentation!</font></p>
+                    <p><font face="Verdana" size="-1">Well, as it turns out,
+                        it's possible to instrument substantial amounts of your
+                        code by means of your C compiler alone, and without
+                        changing your code's appearance. The trick is to abuse
+                        the C preprocessor, namely, to redefine the keywords of
+                        the language.</font></p>
+                    <p><font face="Verdana" size="-1">There will be a couple of
+                        language elements that escape instrumentation. They can
+                        be dealt with in two ways.</font></p>
+                    <p><font face="Verdana" size="-1">First, as the article
+                        proposes, a coding standard can adopt a certain style of
+                        using the constructs, so that instrumentation of these
+                        constructs could be achieved.</font></p>
+                    <p><font face="Verdana" size="-1">Second, a script can be
+                        written to convert a source file to a form lending
+                        itself to instrumentation. Note though that it is no
+                        small task: A general-purpose script should be an almost
+                        full-blown C (or C++, as the case may be) parser. A
+                        script good only to cover your coding policy is much
+                        easier to write, but since you are restricting the
+                        coding policy anyway, you can restrict it to making the
+                        first approach work.</font></p>
+                    <p><font face="Verdana" size="-1">Whichever of the two paths
+                        you take, you get code instrumentation for free. The
+                        rest of Maestra is a very lightweight and
+                        small-footprint test execution environment of the
+                        instrumented code that produces text output. In that
+                        respect, it follows the footsteps of the major
+                        commercial test tools, leaving test report analysis to
+                        the host tools.<br>
+                        (Actually, it does a bit more, namely, keeping track of
+                        test cases, test and test sets passed, accepted or
+                        failed. It can also produce HTML - or, for that matter,
+                        XML - output to assist in evaluating manual acceptance
+                        criteria.) </font></p>
+                    <p><font face="Verdana" size="-1">More reading is <a href="doc/Cutestss.html"
+
+                          target="macroexpressions_maestra">here</a>.</font><br>
+                    </p>
+                    <h3 align="center"><font color="#000080" face="Arial"><a name="get"></a><img
+
+                          src="images/toolbox0.gif" height="32" align="left" border="0"
+
+                          width="32"> Getting and working with Maestra <font size="-2">(<a
+
+                            href="#TOC"><img src="images/arrow171.gif" height="8"
+
+                              border="0" width="16"> Contents</a>)</font></font></h3>
+                    <p><font face="Verdana" size="-1">Maestra is mostly a
+                        do-it-yourself method. You can download a free reference
+                        implemntation from the <a href="download.html#maestra">download
+                          page</a> to get started. </font></p>
+                    <p><font face="Verdana" size="-1">From time to time, updates
+                        may be posted here. If you'd like to be notified when an
+                        update is available, please contact <a href="mailto:info@macroexpressions.com">info@macroexpressions.com</a>
+                        via email.</font></p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td height="1" align="center"><img src="images/bar150.gif" height="3"
+
+              border="0" width="640"> </td>
+        </tr>
+        <tr>
+          <td height="10" width="583">
+            <p align="center"> </p>
+            <br>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <p></p>
+    <br>
+    <br>
+  </body>
+</html>

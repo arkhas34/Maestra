@@ -1,0 +1,4 @@
+I: [../review/instrumentation-probe.c:21] main: Hit `switch'(n value 1)
+I: [../review/instrumentation-probe.c:22] main: Hit `case'(1 value 1)
+goto result=0
+dangling else result=0
